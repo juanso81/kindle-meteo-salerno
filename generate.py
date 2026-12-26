@@ -5,7 +5,6 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 now = datetime.now(ZoneInfo("Europe/Rome"))
-
 GIORNI_IT = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"]
 
 WMO = {
@@ -19,7 +18,8 @@ WMO = {
 
 async def get_meteoam(browser):
     page = await browser.new_page()
-    await page.goto("https://meteoam.it", timeout=30000)
+    target = "https://" + "www.meteoam.it/it/meteo-citta/salerno"
+    await page.goto(target, timeout=30000)
     await page.wait_for_timeout(4000)
     text = await page.inner_text("body")
     await page.close()
@@ -36,14 +36,15 @@ async def get_meteoam(browser):
     return curr_temp, hum, wind
 
 def get_openmeteo():
-    lat, lon = 40.6824, 14.7681
-    url = (
-        f"https://open-meteo.com{lat}&longitude={lon}"
+    host = "https://open-meteo.com"
+    path = "/v1/forecast?latitude=40.6824&longitude=14.7681"
+    params = (
         "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"
         "&hourly=temperature_2m,weather_code"
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"
         "&timezone=Europe%2FRome&forecast_days=4"
     )
+    url = "https://" + host + path + params
     return json.loads(urllib.request.urlopen(url).read().decode("utf-8"))
 
 async def main():
