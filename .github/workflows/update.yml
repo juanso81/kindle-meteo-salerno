@@ -16,6 +16,7 @@ jobs:
         run: |
           pip install playwright pillow
           playwright install chromium
+          playwright install-deps chromium
       - name: Generate PNG
         run: python generate.py
       - name: Commit PNG
