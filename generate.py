@@ -36,7 +36,7 @@ async def get_meteoam(browser):
     return curr_temp, hum, wind
 
 def get_openmeteo():
-    host = "https://open-meteo.com"
+    host = "api." + "open-meteo.com"
     path = "/v1/forecast?latitude=40.6824&longitude=14.7681"
     params = (
         "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m"
